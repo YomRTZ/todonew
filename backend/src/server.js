@@ -20,6 +20,7 @@ app.get('/api/health', async (_req, res) => {
     await pool.query('SELECT 1');
     res.json({ status: 'ok', database: 'connected' });
   } catch (err) {
+    console.error('Healthcheck database query failed:', err.message);
     res.status(503).json({ status: 'error', database: 'disconnected' });
   }
 });
@@ -37,8 +38,8 @@ app.use((err, _req, res, _next) => {
 
 async function start() {
   await initDb();
-  const server = app.listen(PORT, () => {
-    console.log(`Backend server running on http://localhost:${PORT}`);
+  const server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Backend server running on http://0.0.0.0:${PORT}`);
   });
 
   const shutdown = () => {
