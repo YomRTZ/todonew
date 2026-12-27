@@ -15,8 +15,8 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - private-network
-    aliases:
+      private-network:
+        aliases:
           - postgres
   backend:
     build: ./backend
